@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evangeliene - 9. Trinn KRLE</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--light);
+            color: var(--primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--primary); border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: #ddd;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active { background: var(--accent); color: white; }
+
+        .content-section { display: none; animation: fadeIn 0.5s; }
+        .content-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .evangelist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .card h3 { margin-top: 0; color: var(--accent); }
+
+        .quiz-box {
+            background: #eef2f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        button.check-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Evangeliene i Det nye testamentet</h1>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('intro')">Introduksjon</button>
+        <button class="tab-btn" onclick="openTab('oversikt')">De fire evangelistene</button>
+        <button class="tab-btn" onclick="openTab('forskjeller')">Synoptikerne vs Johannes</button>
+        <button class="tab-btn" onclick="openTab('quiz')">Miniquiz</button>
+    </div>
+
+    <div id="intro" class="content-section active">
+        <h2>Hva er et evangelium?</h2>
+        <p>Ordet <strong>evangelium</strong> kommer fra gresk og betyr "godt budskap". I Det nye testamentet finner vi fire skrifter som forteller om Jesu liv, lære, død og oppstandelse.</p>
+        <div class="info-box">
+            <strong>Viktig for 9. trinn:</strong> Evangeliene er ikke historiske biografier slik vi skriver dem i dag. De er skrevet for å overbevise folk om hvem Jesus var, og hver forfatter har sitt eget perspektiv og sin egen målgruppe.
+        </div>
+    </div>
+
+    <div id="oversikt" class="content-section">
+        <h2>De fire evangelistene</h2>
+        <div class="evangelist-grid">
+            <div class="card">
+                <h3>Matteus</h3>
+                <p><strong>Fokus:</strong> Jesus som den nye Moses og Messias som oppfyller profetiene i det gamle testamentet.</p>
+                <p><em>Målgruppe:</em> Jødekristne.</p>
+            </div>
+            <div class="card">
+                <h3>Markus</h3>
+                <p><strong>Fokus:</strong> Det korteste og eldste evangeliet. Handler mye om hva Jesus <em>gjorde</em> (handlingsmannen).</p>
+                <p><em>Målgruppe:</em> Folk i Roma/ikke-jøder.</p>
+            </div>
+            <div class="card">
+                <h3>Lukas</h3>
+                <p><strong>Fokus:</strong> "De fattiges evangelium". Opptatt av kvinner, syke og utstøtte. Inneholder lignelsen om den barmhjertige samaritan.</p>
+                <p><em>Målgruppe:</em> Akademikere/gresktalende.</p>
+            </div>
+            <div class="card">
+                <h3>Johannes</h3>
+                <p><strong>Fokus:</strong> Veldig annerledes. Mer filosofisk. Bruker store ord som "Lyset", "Livet" og "Sannheten".</p>
+                <p><em>Målgruppe:</em> Alle kristne.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="forskjeller" class="content-section">
+        <h2>Det "synoptiske" problemet</h2>
+        <p>Matteus, Markus og Lukas kalles de <strong>synoptiske evangeliene</strong>. Dette er fordi de er veldig like og kan "sees sammen" (syn-optisk).</p>
+        <ul>
+            <li>De følger samme tidslinje.</li>
+            <li>De bruker ofte de samme historiene og ordene.</li>
+            <li>Johannesevangeliet derimot, har en helt annen struktur og inneholder historier (som f.eks. bryllupet i Kana) som de andre ikke har.</li>
+        </ul>
+    </div>
+
+    <div id="quiz" class="content-section">
+        <h2>Test deg selv</h2>
+        <div class="quiz-box">
+            <p>1. Hvilket evangelium regnes som det eldste?</p>
+            <input type="radio" name="q1" value="feil"> Matteus<br>
+            <input type="radio" name="q1" value="riktig"> Markus<br>
+            <input type="radio" name="q1" value="feil"> Johannes<br>
+            <br>
+            <button class="check-btn" onclick="checkQuiz()">Sjekk svar</button>
+            <p id="result"></p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openTab(tabId) {
+        // Skjul alle seksjoner
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => section.classList.remove('active'));
+        
+        // Deaktiver alle knapper
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Vis valgt seksjon og aktiver knapp
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function checkQuiz() {
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        const resultText = document.getElementById('result');
+        
+        if (!q1) {
+            resultText.innerText = "Vennligst velg et svar!";
+            return;
+        }
+
+        if (q1.value === "riktig") {
+            resultText.innerHTML = "<span style='color:green;'>Riktig! Markus ble sannsynligvis skrevet først (ca. år 70).</span>";
+        } else {
+            resultText.innerHTML = "<span style='color:red;'>Feil. Prøv igjen! Tips: Det er det korteste evangeliet.</span>";
+        }
+    }
+</script>
+
+</body>
+</html>
